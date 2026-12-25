@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+DIREÇÃO
+Assunto e leitor: operação do e-commerce de uma rede de supermercados; quem abre é o gestor que decide em qual loja agir hoje.
+Regime: bancada.
+Referência: etiqueta de gôndola e romaneio de separação. Número condensado e grande, rótulo pequeno, fios no lugar de caixas.
+Paleta: papel #FFFFFF, fundo #F3F5F2, tinta #1C2621, folha #1E7F52 (venda, seleção); causas da perda: ameixa #8A3B6B (falta),
+        mel #C08016 (cancelamento), azul-frio #1B7FAF (atraso). Cinza só para o período anterior.
+Tipografia: Archivo variável, com a largura condensada nos números.
+Ordem de leitura: 1) quanto do pedido não virou venda, e por quê 2) em qual loja agir 3) o que mudou desde o período anterior.
+Recusado: cartões iguais em grade, medidor de ponteiro, pizza, tema escuro com neon, contador animado.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede Cajueiro · Venda perdida no e-commerce</title>
+<meta name="description" content="Painel de e-commerce de supermercado: quanto da venda se perde por falta de item, cancelamento e atraso, e em qual loja agir primeiro. Rede fictícia, dados simulados.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231C2621'/%3E%3Cpath d='M3 11h10M3 8h7M3 5h4' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <p class="marca">Rede Cajueiro <span>E-commerce</span></p>
+  <nav class="abas" aria-label="Telas"></nav>
+  <p class="selo">Rede fictícia, dados simulados</p>
+</header>
+<section class="filtros" aria-label="Filtros">
+  <label>Loja <select id="loja"></select></label>
+  <div class="periodos" role="group" aria-label="Período"></div>
+  <div class="passo" role="group" aria-label="Mudar de período">
+    <button type="button" id="volta" aria-label="Período anterior">‹</button>
+    <p id="janela" aria-live="polite"></p>
+    <button type="button" id="avanca" aria-label="Período seguinte">›</button>
+  </div>
+  <button type="button" id="limpar">Limpar filtros</button>
+</section>
+<main id="tela" tabindex="-1"><p class="vazio">Carregando os dados…</p></main>
+<footer class="rodape"></footer>
+<div id="dica" role="status" hidden></div>
+<noscript><p class="vazio">Este painel precisa de JavaScript para somar os dados no navegador.</p></noscript>
+<script src="dados.js"></script>
+<script src="calculo.js"></script>
+<script src="graficos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
